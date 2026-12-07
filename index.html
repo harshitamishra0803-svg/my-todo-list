@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <input type="checkbox" id="theme-toggle">
+
+        <main class="container">
+
+            <!-- Header -->
+            <header>
+                <h1>My To-Do List ✨</h1>
+
+                <label for="theme-toggle" class="theme-btn">
+                    <span class="light-icon">☀️</span>
+                    <span class="dark-icon">🌙</span>
+                    <span class="theme-label">Dark Mode</span>
+                </label>
+            </header>
+
+            <!-- Statistics -->
+            <section class="stats">
+
+                <div class="stat-card total">
+                    <p>Total</p>
+                    <h2>5</h2>
+                </div>
+
+                <div class="stat-card completed">
+                    <p>Completed</p>
+                    <h2>3</h2>
+                </div>
+
+                <div class="stat-card pending">
+                    <p>Pending</p>
+                    <h2>2</h2>
+                </div>
+
+            </section>
+
+            <!-- Add Task -->
+            <section class="input-area">
+                <input
+                    type="text"
+                    placeholder="What needs to be done?"
+                >
+                <button class="add-btn">+ Add</button>
+            </section>
+
+            <!-- Filters -->
+            <section class="filters">
+                <button class="active">All</button>
+                <button>Completed</button>
+                <button>Pending</button>
+            </section>
+
+            <!-- Task List -->
+            <section class="task-list">
+
+                <div class="task">
+                    <span class="check">✓</span>
+                    <p class="done">Learn HTML</p>
+
+                    <div class="actions">
+                        <button>Undo</button>
+                        <button>Edit</button>
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <span class="check">✓</span>
+                    <p class="done">Learn CSS</p>
+
+                    <div class="actions">
+                        <button>Undo</button>
+                        <button>Edit</button>
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <span class="check">✓</span>
+                    <p class="done">Learn JavaScript</p>
+
+                    <div class="actions">
+                        <button>Undo</button>
+                        <button>Edit</button>
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <span class="unchecked"></span>
+                    <p>Build a project</p>
+
+                    <div class="actions">
+                        <button>Complete</button>
+                        <button>Edit</button>
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+                <div class="task">
+                    <span class="unchecked"></span>
+                    <p>Practice coding</p>
+
+                    <div class="actions">
+                        <button>Complete</button>
+                        <button>Edit</button>
+                        <button class="delete">Delete</button>
+                    </div>
+                </div>
+
+            </section>
+
+            <footer>
+                <span>────────</span>
+                ♥
+                <span>────────</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,466 @@
+
+/* ==============================
+   1. LIGHT MODE COLOURS
+============================== */
+
+
+:root {
+    --background: #C5D1E0;
+    --card: #D7E0EB;
+    --primary: #344F72;
+    --primary-hover: #293F5C;
+    --secondary: #BECBDD;
+    --text: #1D3452;
+    --muted: #526984;
+    --border: #AEBED1;
+    --task: #E8EDF3;
+    --completed: #C3D8D2;
+    --completed-text: #344F72;
+
+    --delete-bg: #DCC9BE;
+    --delete-text: #825D4D;
+
+    --shadow: rgba(29, 52, 82, 0.10);
+}
+
+
+/* ==============================
+   2. DARK MODE COLOURS
+============================== */
+
+
+body:has(#theme-toggle:checked) {
+    --background: #101824;
+    --card: #1D2A3B;
+    --primary: #89A8CF;
+    --primary-hover: #A3BBDD;
+    --secondary: #344B67;
+    --text: #F0F4FA;
+    --muted: #A9B9CC;
+    --border: #3B4C61;
+    --task: #29394D;
+    --completed: #31504F;
+    --completed-text: #C1D9D3;
+
+    --delete-bg: #57443E;
+    --delete-text: #E6AAAA;
+
+    --shadow: rgba(0, 0, 0, 0.25);
+}
+
+
+/* ==============================
+   3. BASIC RESET
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    background: var(--background);
+    transition: background 0.3s ease;
+}
+
+#theme-toggle {
+    display: none;
+}
+
+/* ==============================
+   4. MAIN CONTAINER
+============================== */
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 12px 35px var(--shadow);
+    transition: all 0.3s ease;
+}
+
+/* ==============================
+   5. HEADER
+============================== */
+
+header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+header h1 {
+    font-size: 29px;
+    font-weight: 650;
+    color: var(--text);
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+}
+
+
+.theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 22px;
+    background: var(--secondary);
+    color: var(--text);
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s ease;
+
+    /* Move button to top-right */
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.theme-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+
+.dark-icon {
+    display: none;
+}
+
+#theme-toggle:checked ~ .container .light-icon {
+    display: none;
+}
+
+#theme-toggle:checked ~ .container .dark-icon {
+    display: inline;
+}
+
+#theme-toggle:checked ~ .container .theme-label {
+    font-size: 0;
+}
+
+#theme-toggle:checked ~ .container .theme-label::after {
+    content: "Light Mode";
+    font-size: 14px;
+}
+
+/* ==============================
+   6. STATISTICS
+============================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-bottom: 23px;
+}
+
+.stat-card {
+    padding: 18px 10px;
+    text-align: center;
+    background: var(--secondary);
+    border-radius: 15px;
+    transition: 0.3s ease;
+}
+
+.stat-card p {
+    font-size: 14px;
+    color: var(--text);
+}
+
+.stat-card h2 {
+    font-size: 28px;
+    margin-top: 6px;
+    color: var(--text);
+}
+
+.stat-card.completed {
+    background: var(--completed);
+}
+
+.stat-card.pending {
+    background: var(--secondary);
+}
+
+/* ==============================
+   7. INPUT AREA
+============================== */
+
+.input-area {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    background: var(--task);
+    color: var(--text);
+    border-radius: 12px;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.input-area input::placeholder {
+    color: var(--muted);
+}
+
+.input-area input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(82, 122, 92, 0.13);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    transition: all 0.25s ease;
+}
+
+.add-btn {
+    padding: 12px 21px;
+    background: var(--primary);
+    color: white;
+    border-radius: 11px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.add-btn:hover {
+    background: var(--primary-hover);
+}
+
+/* ==============================
+   8. FILTER BUTTONS
+============================== */
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.filters button {
+    flex: 1;
+    padding: 12px 8px;
+    border-radius: 11px;
+    background: var(--secondary);
+    color: var(--text);
+    font-size: 14px;
+}
+
+.filters .active {
+    background: var(--primary);
+    color: white;
+}
+
+/* ==============================
+   9. TASK LIST
+============================== */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px;
+    background: var(--task);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: all 0.25s ease;
+}
+
+.task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px var(--shadow);
+}
+
+/* Task Check Circle */
+
+.check {
+    width: 23px;
+    height: 23px;
+    min-width: 23px;
+    border-radius: 50%;
+    background: var(--completed);
+    color: var(--completed-text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.unchecked {
+    width: 23px;
+    height: 23px;
+    min-width: 23px;
+    border-radius: 50%;
+    border: 2px solid var(--muted);
+}
+
+/* Task Text */
+
+.task p {
+    flex: 1;
+    min-width: 0;
+    color: var(--text);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.task .done {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+/* ==============================
+   10. TASK ACTION BUTTONS
+============================== */
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.actions button {
+    padding: 8px 10px;
+    border-radius: 9px;
+    background: var(--secondary);
+    color: var(--text);
+    font-size: 12px;
+}
+
+/* Delete button stays terracotta
+   in BOTH light and dark themes */
+
+.actions .delete {
+    background: var(--delete-bg);
+    color: var(--delete-text);
+}
+
+/* ==============================
+   11. HOVER EFFECTS
+============================== */
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.88;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+.theme-btn:hover {
+    transform: translateY(-1px);
+}
+
+/* ==============================
+   12. FOOTER
+============================== */
+
+footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 28px;
+    color: var(--primary);
+    font-size: 17px;
+}
+
+/* ==============================
+   13. RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 18px 10px;
+    }
+
+    .container {
+        padding: 22px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .stats {
+        gap: 7px;
+    }
+
+    .stat-card {
+        padding: 14px 5px;
+    }
+
+    .stat-card p {
+        font-size: 12px;
+    }
+
+    .stat-card h2 {
+        font-size: 24px;
+    }
+
+    .task {
+        flex-wrap: wrap;
+    }
+
+    .task p {
+        font-size: 13px;
+    }
+
+    .actions {
+        margin-left: auto;
+        gap: 4px;
+    }
+
+    .actions button {
+        padding: 7px 8px;
+        font-size: 11px;
+    }
+
+    .filters button {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .container {
+        padding: 18px 10px;
+    }
+
+    .actions button {
+        padding: 6px;
+        font-size: 10px;
+    }
+}
